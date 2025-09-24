@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  sftp:
+    build: .
+    container_name: sftp-test
+    ports:
+      - "2222:22"
+    volumes:
+      # Upload gravável pelo usuário
+      - ./sftp-data:/sftp/testuser/upload
+      # Chave pública autorizada
+      - ./keys/authorized_keys:/sftp/testuser/.ssh/authorized_keys:ro
+
